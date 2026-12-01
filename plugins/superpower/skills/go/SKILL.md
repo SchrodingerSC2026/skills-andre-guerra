@@ -1,11 +1,11 @@
 ---
 name: go
-description: Ciclo completo num comando só (plano, revisão do plano, execução sem subagente, verificação independente e revisão de código quando houver código, resumo), em cima das skills do plugin superpowers. Usar SOMENTE quando o usuário digitar /ciclo:go.
+description: Ciclo completo num comando só (plano, revisão do plano, execução sem subagente, verificação independente e revisão de código quando houver código, resumo), em cima das skills do plugin superpowers. Usar SOMENTE quando o usuário digitar /superpower:go.
 disable-model-invocation: true
 argument-hint: <tarefa>
 ---
 
-# /ciclo:go
+# /superpower:go
 
 Ciclo completo num comando só: **plano → revisão do plano → execução → verificação → revisão de código (se houver código) → resumo.**
 A tarefa é o texto que veio depois do comando. Se veio vazio, pergunte qual é a tarefa (por `AskUserQuestion`) e só então comece.
@@ -18,7 +18,7 @@ A tarefa é o texto que veio depois do comando. Se veio vazio, pergunte qual é 
 - **Disparar exatamente dois subagentes sem perguntar:** um na verificação e, se houver código, um na revisão de código. Qualquer outro subagente segue a regra do ambiente.
 - **Não autoriza:** merge, push, PR, deploy, publicação, envio de mensagem, gravação em banco de produção ou nada que saia desta máquina. Nada se abre por conta própria. As regras do `~/.claude/CLAUDE.md` e do `CLAUDE.md` do projeto continuam valendo por inteiro, inclusive o que elas declaram protegido.
 
-Anuncie no começo, em uma linha: "Usando /ciclo:go: plano, execução, verificação e resumo, sem parar entre as etapas."
+Anuncie no começo, em uma linha: "Usando /superpower:go: plano, execução, verificação e resumo, sem parar entre as etapas."
 
 ## 1. Plano
 

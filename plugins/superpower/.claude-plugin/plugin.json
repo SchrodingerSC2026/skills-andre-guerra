@@ -1,0 +1,7 @@
+{
+  "name": "superpower",
+  "description": "/superpower:go: plano, revisão do plano, execução, verificação independente e revisão de código num comando só, em cima do plugin superpowers.",
+  "author": {
+    "name": "André Guerra"
+  }
+}

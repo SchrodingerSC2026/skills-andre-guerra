@@ -18,11 +18,11 @@ como `CLAUDE.md`, `MEMORIA.md` e `LEIA-ME`) e tira de lá o que vale.
 Pedir a revisão (digitando o comando ou em palavras) já autoriza os agentes dela. Nenhuma dispara
 sozinha ao fim de uma entrega.
 
-## Plugin `ciclo`
+## Plugin `superpower`
 
 | Comando | O que faz |
 |---|---|
-| `/ciclo:go <tarefa>` | plano, revisão do plano, execução na sessão, verificação por um agente independente, revisão de código por outro (se houver código) e resumo com status, sem parar entre as etapas; nunca faz merge, push, PR nem nada que saia da máquina |
+| `/superpower:go <tarefa>` | plano, revisão do plano, execução na sessão, verificação por um agente independente, revisão de código por outro (se houver código) e resumo com status, sem parar entre as etapas; nunca faz merge, push, PR nem nada que saia da máquina |
 
 Requer o plugin `superpowers` (loja `claude-plugins-official`), cujas skills ele orquestra.
 
@@ -32,7 +32,7 @@ Requer o plugin `superpowers` (loja `claude-plugins-official`), cujas skills ele
    ```
    /plugin marketplace add SchrodingerSC2026/skills-andre-guerra
    /plugin install review@skills-andre-guerra
-   /plugin install ciclo@skills-andre-guerra
+   /plugin install superpower@skills-andre-guerra
    ```
    (instale só os que for usar).
 2. Ligue a atualização automática: `/plugin`, aba de lojas, `skills-andre-guerra`,

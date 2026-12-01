@@ -13,9 +13,9 @@
       "description": "Revisões de entregável financeiro (planilha, premissas, e-mail e PDF), com a versão /review:go que revisa e já corrige."
     },
     {
-      "name": "ciclo",
-      "source": "./plugins/ciclo",
-      "description": "/ciclo:go: plano, execução, verificação e revisão de código num comando só (requer o plugin superpowers)."
+      "name": "superpower",
+      "source": "./plugins/superpower",
+      "description": "/superpower:go: plano, execução, verificação e revisão de código num comando só (requer o plugin superpowers)."
     }
   ]
 }
