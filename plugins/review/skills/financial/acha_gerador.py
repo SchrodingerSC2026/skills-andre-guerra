@@ -36,9 +36,35 @@ def _fonte_exclusoes(raiz: Path) -> Path:
     return raiz / "scripts" / "exclusoes_comuns.py"
 
 
+def _literal(arvore: ast.Module, nome: str):
+    # Valor literal (dict, set, list, tuple de str) atribuído a `nome` no topo do arquivo, ou None.
+    for no in arvore.body:
+        if isinstance(no, ast.Assign) and any(getattr(t, "id", None) == nome for t in no.targets):
+            try:
+                valor = ast.literal_eval(no.value)
+            except ValueError:
+                return None
+            if isinstance(valor, (dict, set, list, tuple)) and all(isinstance(v, str) for v in valor):
+                return set(valor)
+            return None
+    return None
+
+
+def _pastas_de_caminhos(caminhos: set[str]) -> set[str]:
+    # De CAMINHOS_DESCARTAVEIS só vale o padrão "**/<nome>" (uma pasta, em qualquer profundidade):
+    # é ele que diz "pule toda pasta com este nome". Padrão com barra no meio fica de fora.
+    pastas = set()
+    for padrao in caminhos:
+        if padrao.startswith("**/"):
+            nome = padrao[3:]
+            if nome and "/" not in nome:
+                pastas.add(nome)
+    return pastas
+
+
 def _pastas_puladas(raiz: Path) -> set[str]:
-    # Lê PASTAS_DESCARTAVEIS sem executar o arquivo: ele mora no workspace revisado, que pode ser
-    # de terceiros. Só literal (dict, set, list, tuple) é aceito; qualquer outra forma cai no padrão.
+    # Lê PASTAS_DESCARTAVEIS e CAMINHOS_DESCARTAVEIS sem executar o arquivo: ele mora no workspace
+    # revisado, que pode ser de terceiros. Só literal é aceito; qualquer outra forma cai no padrão.
     fonte = _fonte_exclusoes(raiz)
     if not fonte.exists():
         return PASTAS_PADRAO | PASTAS_EXTRA
@@ -46,16 +72,10 @@ def _pastas_puladas(raiz: Path) -> set[str]:
         arvore = ast.parse(fonte.read_text(encoding="utf-8"))
     except (SyntaxError, UnicodeDecodeError, OSError):
         return PASTAS_PADRAO | PASTAS_EXTRA
-    for no in arvore.body:
-        if isinstance(no, ast.Assign) and any(getattr(t, "id", None) == "PASTAS_DESCARTAVEIS" for t in no.targets):
-            try:
-                valor = ast.literal_eval(no.value)
-            except ValueError:
-                break
-            if isinstance(valor, (dict, set, list, tuple)) and all(isinstance(v, str) for v in valor):
-                return set(valor) | PASTAS_EXTRA
-            break
-    return PASTAS_PADRAO | PASTAS_EXTRA
+    pastas = _literal(arvore, "PASTAS_DESCARTAVEIS")
+    base = pastas if pastas is not None else PASTAS_PADRAO
+    caminhos = _literal(arvore, "CAMINHOS_DESCARTAVEIS") or set()
+    return base | _pastas_de_caminhos(caminhos) | PASTAS_EXTRA
 
 
 def _pulada(partes: tuple[str, ...], padroes: set[str]) -> bool:
