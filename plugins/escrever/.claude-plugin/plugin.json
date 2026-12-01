@@ -1,0 +1,7 @@
+{
+  "name": "escrever",
+  "description": "Escrita de documento que se lê de ponta a ponta para decidir: escrever-andre (cadeia de perguntas com os números reais) e escrever-andre-exemplo (com um exemplo fictício que atravessa o texto). Lê as convenções do ambiente.",
+  "author": {
+    "name": "André Guerra"
+  }
+}
