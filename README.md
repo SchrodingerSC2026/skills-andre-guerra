@@ -18,16 +18,6 @@ como `CLAUDE.md`, `MEMORIA.md` e `LEIA-ME`) e tira de lá o que vale.
 Pedir a revisão (digitando o comando ou em palavras) já autoriza os agentes dela. Nenhuma dispara
 sozinha ao fim de uma entrega.
 
-## Plugin `escrever`
-
-| Comando | O que faz |
-|---|---|
-| `/escrever:escrever-andre` | escreve ou reescreve documento que se lê de ponta a ponta para decidir: cada seção responde à pergunta que a anterior deixou, com fórmula, números reais com fonte e uma caixa "Leitura:"; termina com a revisão do leitor da `/review:narrative` (um agente) |
-| `/escrever:escrever-andre-exemplo` | a mesma, com um exemplo fictício que atravessa todos os passos antes dos dados reais |
-
-As convenções de escrita (moeda, data, pontuação, como nomear a empresa) e os documentos-modelo vêm do
-`CLAUDE.md` e das notas do projeto onde a skill roda. A revisão do leitor usa o plugin `review`.
-
 ## Plugin `ciclo`
 
 | Comando | O que faz |
@@ -42,7 +32,6 @@ Requer o plugin `superpowers` (loja `claude-plugins-official`), cujas skills ele
    ```
    /plugin marketplace add SchrodingerSC2026/skills-andre-guerra
    /plugin install review@skills-andre-guerra
-   /plugin install escrever@skills-andre-guerra
    /plugin install ciclo@skills-andre-guerra
    ```
    (instale só os que for usar).
